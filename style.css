@@ -1,0 +1,230 @@
+/* =================================
+   Variáveis (Root)
+==================================== */
+:root{
+  --bg:#101826; --card:#0f1724; --text:#e6eef8; --muted:#93a1b5;
+  --stroke:rgba(255,255,255,0.08); --glass:rgba(255,255,255,0.04);
+  --shadow-color: rgba(2,6,23,0.35); /* Sombra para o dark mode */
+  
+  --accent:#00d4ff; --accent2:#8b5cf6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+}
+
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --text:#0b1220; --muted:#475569;
+    --stroke:rgba(0,0,0,0.08); --glass:rgba(0,0,0,0.03);
+    --shadow-color: rgba(0,0,0,0.05); /* Sombra mais suave para o light mode */
+    --accent:#0284c7; --accent2:#7c3aed;
+  }
+}
+
+/* =================================
+   Base e Layout
+==================================== */
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  background:var(--bg); /* CORRIGIDO: Agora usa a variável que se adapta */
+  color:var(--text);
+  font:16px/1.6 Inter,system-ui,Segoe UI,Roboto,Arial;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.container{max-width:1060px;margin:28px auto;padding:0 16px}
+
+/* =================================
+   Cabeçalho (Header)
+==================================== */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800; font-size: 24px;
+}
+h1{margin:0;font-size:24px;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  padding:8px 12px;border-radius:8px;border:1px solid var(--stroke);
+  background:var(--glass);color:var(--text);cursor:pointer;
+  font-weight: 700; font-family: 'Inter', system-ui, sans-serif;
+  transition: background .2s ease;
+}
+.btn:hover {
+  background: var(--stroke);
+}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:6px 10px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass);color:var(--text);text-decoration:none;font-size:13px}
+
+/* =================================
+   Cards & Títulos
+==================================== */
+.card{
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:14px;
+  padding:18px;
+  box-shadow: 0 10px 30px var(--shadow-color); /* CORRIGIDO: Sombra adaptável */
+  margin-top:14px;
+}
+h2{
+  margin:0 0 10px 0;
+  font-size:18px;
+  border-left:4px solid var(--accent);
+  padding-left:10px;
+  line-height:1.2;
+}
+.p{color:var(--muted)}
+
+/* =================================
+   Grid Responsivo
+==================================== */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.col-12{grid-column:span 12}.col-8{grid-column:span 8}.col-6{grid-column:span 6}.col-4{grid-column:span 4}
+@media (max-width:900px){.col-8,.col-6,.col-4{grid-column:span 12}}
+
+/* =================================
+   Tabela
+==================================== */
+.table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin-top:10px;
+  font-size:15px;
+}
+.table thead th{
+  position:relative;
+  background:linear-gradient(180deg, rgba(0,212,255,0.12), rgba(139,92,246,0.12));
+  color:var(--text);
+  text-align:left;
+  padding:10px 12px;
+  border-bottom:2px solid var(--stroke);
+}
+.table th,.table td{
+  padding:10px 12px;
+  vertical-align:middle; /* Melhor alinhamento */
+  border-bottom:1px dashed var(--stroke);
+}
+.table tbody tr:nth-child(odd) td{background:rgba(255,255,255,0.02)}
+.table tbody tr:hover td{background:rgba(255,255,255,0.03)}
+
+/* Centraliza o botão de excluir */
+.table td.acao {
+    text-align: center;
+}
+
+/* =================================
+   Formulários
+==================================== */
+.form-group {
+    margin-bottom: 14px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--stroke);
+    background: var(--glass);
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.3);
+}
+.form-control::placeholder {
+    color: var(--muted);
+    opacity: 0.6;
+}
+.btn-submit {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: opacity .2s ease;
+}
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+/* =================================
+   Componentes (Badges) e Utilitários
+==================================== */
+.badge{
+  padding:4px 8px;border-radius:6px;
+  background:var(--glass);border:1px solid var(--stroke);
+  font-size:12px; font-weight: 700;
+}
+/* Classes utilitárias de cor */
+.text-ok { color: var(--ok); }
+.text-bad { color: var(--bad); }
+.bg-ok { background-color: rgba(34, 197, 94, 0.2); border-color: var(--ok); }
+.bg-bad { background-color: rgba(239, 68, 68, 0.2); border-color: var(--bad); }
+
+/* Botão de Excluir (NOVO) */
+.btn-delete {
+    background: rgba(239, 68, 68, 0.2); /* --bad com opacidade */
+    border: 1px solid var(--bad);
+    color: var(--bad);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Inter', system-ui;
+    font-size: 14px;
+    line-height: 1;
+    transition: all .2s ease;
+}
+.btn-delete:hover {
+    background: var(--bad);
+    color: #fff;
+}
+
+
+footer{margin:18px 0;color:var(--muted);text-align:center;font-size:13px}
+.sep{border:none;border-top:1px dashed var(--stroke);margin:16px 0}
+
+/* =================================
+   Impressão (PDF)
+==================================== */
+@media print{
+  @page{ size:A4; margin:18mm 16mm 20mm 16mm; }
+
+  html,body{background:#fff; color: #000;}
+  body{
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+  }
+  
+  .container { max-width: 100%; margin: 0; padding: 0; }
+  
+  /* Esconde formulário, header e botão de excluir */
+  header, .col-4, .btn-delete, .table th:last-child, .table td:last-child {
+    display: none;
+  }
+  
+  .col-8 { grid-column: span 12; }
+  .card { box-shadow: none; border: 1px solid #ccc; background: #fff; }
+  h2 { color: #000; }
+  .table thead th { background: #eee; color: #000; border-bottom: 2px solid #000; }
+  .table th,.table td { border-bottom: 1px solid #ccc; }
+}
